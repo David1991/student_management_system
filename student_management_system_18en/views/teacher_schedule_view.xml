@@ -1,0 +1,86 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+            <!-- List view for Teacher Schedule -->
+    <record id = "teacher_schedule_list_view" model = "ir.ui.view">
+        <field name = "name">teacher.schedule.list.view</field>
+        <field name = "model">teacher.schedule</field>
+        <field name = "arch" type = "xml">
+            <list>
+                <field name = "name" string = "Teacher Name"/>
+                <field name = "room" string = "Room"/>
+                <field name = "course" string = "Course"/>
+                <field name = "day" string = "Day"/>
+                <field name = "start_time" string = "Start Time"/>
+                <field name = "end_time" string = "End Time"/>
+            </list>
+        </field>
+    </record>
+
+            <!-- Form view for Teacher Schedule -->
+    <record id = "teacher_schedule_form_view" model = "ir.ui.view">
+        <field name = "name">teacher.schedule.form.view</field>
+        <field name = "model">teacher.schedule</field>
+        <field name = "arch" type = "xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder = "Teacher Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name = "room" string = "Room" widget = "many2many_tags"/>
+                            <field name = "course" string = "Course" widget = "many2many_tags"/>
+                            <field name = "day" string = "Day"/>
+                            <field name = "start_time" string = "Start Time"/>
+                            <field name = "end_time" string = "End Time"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+            <!-- Kanban view for Teacher Schedule -->
+    <record id = "teacher_schedule_kanban_view" model = "ir.ui.view">
+        <field name = "name">teacher.schedule.kanban.view</field>
+        <field name = "model">teacher.schedule</field>
+        <field name = "arch" type = "xml">
+            <kanban class = "o_kanban_mobile">
+                <field name = "name" string = "Teacher Name"/>
+                <field name = "room" string = "Room"/>
+                <field name = "course" string = "Course"/>
+                <field name = "day" string = "Day"/>
+                <field name = "start_time" string = "Start Time"/>
+                <field name = "end_time" string = "End Time"/>
+                    <template>
+                    <t t-name = 'kanban-box'>
+                        <div t-attf-class = 'oe_kanban_global_click'>
+                            <div class = 'oe_kanban_details'>
+                                <field name = "name" string = "Teacher Name"/>
+                                <field name = "room" string = "Room"/>
+                                <field name = "course" string = "Course"/>
+                                <field name = "day" string = "Day"/>
+                                <field name = "start_time" string = "Start Time"/>
+                                <field name = "end_time" string = "End Time"/>
+                            </div>
+                        </div>
+                    </t>
+                </template>
+            </kanban>
+        </field>
+    </record>
+
+    <record id = "teacher_schedule_menu_view_action" model = "ir.actions.act_window">
+        <field name = "name">Schedule</field>
+        <field name = "type">ir.actions.act_window</field>
+        <field name = "res_model">teacher.schedule</field>
+        <field name = "view_mode">list,form,kanban</field>
+    </record>
+
+    <menuitem id = "teacher_schedule_menu"
+                name = "Schedule"
+                parent ="teacher_menu"
+                action = "teacher_schedule_menu_view_action"/>
+</odoo>

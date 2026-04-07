@@ -1,0 +1,17 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<odoo>
+                <!-- Main Menu -->
+        <menuitem id = "student_management_main_menu_root" 
+                name ="Student Management"/>
+        
+                <!-- Teacher Menu -->
+        <menuitem id = "teacher_menu" 
+              name ="Teacher" 
+              parent ="student_management_main_menu_root"
+              sequence = "1"/>
+
+                <!-- Configuration Menu  -->
+        <menuitem id = "student_management_config_menu" 
+              name ="Configuration" 
+              parent ="student_management_main_menu_root"/>
+</odoo>
