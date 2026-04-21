@@ -1,0 +1,97 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <!-- List View for Academic Subject of the Student Management System -->
+    <record id = "academic_subject_menu_list_view" model = "ir.ui.view">
+        <field name = "name">academic.subject.menu.list.view</field>
+        <field name = "model">academic.subject</field>
+        <field name = "arch" type = "xml">
+            <list>
+                <field name = "name" string = "Course Subject Name"/>
+                <field name = "type" string = "Type" optional = "hide"/>
+                <field name = "subject_type" string = "Subject Type" optional = "hide"/>
+                <field name = "code" string = "Code"/>
+                <field name = "grade" string = "Grade Weightage"/>
+                <field name = "products" string = "Products"/>
+                <field name = "sub_price" string = "Subject Price"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Academic Subject of the Student Management System -->
+    <record id = "academic_subject_menu_form_view" model = "ir.ui.view">
+        <field name = "name">academic.subject.menu.form.view</field>
+        <field name = "model">academic.subject</field>
+        <field name = "arch" type = "xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name = "name" string = "Course Subject Name"/>
+                            <field name = "type" string = "Type"/>
+                            <field name = "subject_type" string = "Subject Type"/>
+                        </group>
+                        <group>
+                            <field name = "code" string = "Code"/>
+                            <field name = "grade" string = "Grade Weightage"/>
+                            <field name = "products" string = "Products"/>
+                            <field name = "sub_price" string = "Subject Price"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View for Academic Subject of the Student Management System -->
+    <record id = "academic_subject_menu_kanban_view" model = "ir.ui.view">
+        <field name = "name">academic.subject.menu.kanban.view</field>
+        <field name = "model">academic.subject</field>
+        <field name = "arch" type = "xml">
+            <kanban class = "o_kanban_mobile">
+                <field name = "name" string = "Course Subject Name"/>
+                <field name = "type" string = "Type"/>
+                <field name = "subject_type" string = "Subject Type"/>
+                <field name = "code" string = "Code"/>
+                <field name = "grade" string = "Grade Weightage"/>
+                <field name = "products" string = "Products"/>
+                <field name = "sub_price" string = "Subject Price"/>
+                <templates>
+                    <t t-name = "kanban-box">
+                        <div t-attf-class = "oe_kanban_global_click">
+                            <div class = "oe_kanban_details">
+                                <field name = "name" string = "Course Subject Name"/>
+                                <field name = "type" string = "Type"/>
+                                <field name = "subject_type" string = "Subject Type"/>
+                                <field name = "code" string = "Code"/>
+                                <field name = "grade" string = "Grade Weightage"/>
+                                <field name = "products" string = "Products"/>
+                                <field name = "sub_price" string = "Subject Price"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id = "academic_subject_action" model = "ir.actions.act_window">
+        <field name = "name">Academic Subject</field>
+        <field name = "type">ir.actions.act_window</field>
+        <field name = "res_model">academic.subject</field>
+        <field name = "view_mode">list,form,kanban</field>
+    </record>
+
+    <!-- Academic Coure Management Menu under the Configuration Menu -->
+    <menuitem id = "academic_course_management"
+                name = "Academic Course Management"
+                parent = "student_management_config_menu"
+                sequence = "2"/>
+
+    <!-- Academic Subject Menu under the Academic Course Management Menu -->
+    <menuitem id = "academic_subject"
+                name = "Academic Subject"
+                parent = "academic_course_management"
+                action = "academic_subject_action"
+                sequence = "2"/>
+</odoo>

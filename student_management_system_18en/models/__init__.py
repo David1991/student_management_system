@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
 
 from . import models
-from . import student_management_branch
-from . import student_management_course
-from . import student_management_room
-from . import teacher_info
-from . import teacher_schedule
+from . import academic_team_structure
+from . import academic_year
+from . import academic_team
+from . import academic_course
+from . import academic_subject
+from . import academic_batch
+from . import academic_department
+from . import academic_branch
+from . import teacher
+from . import admission_register

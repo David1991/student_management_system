@@ -1,0 +1,93 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <!-- List View for Academic Coure of Student Management System -->
+    <record id = "academic_course_menu_list_view" model = "ir.ui.view">
+        <field name = "name">academic.course.menu.list.view</field>
+        <field name = "model">academic.course</field>
+        <field name = "arch" type = "xml">
+            <list>
+                <field name = "name" string = "Course Name"/>
+                <field name = "code" string = "Course Code"/>
+                <field name = "minimun_unit" string = "Minimun Unit Load"/>
+                <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                <field name = "parent_course" string = "Parent Course"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Academic Coure of Student Management System -->
+    <record id = "academic_course_menu_form_view" model = "ir.ui.view">
+        <field name = "name">academic.course.menu.form.view</field>
+        <field name = "model">academic.course</field>
+        <field name = "arch" type = "xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name = "name" string = "Course Name"/>
+                            <field name = "code" string = "Course Code"/>
+                            <field name = "minimun_unit" string = "Minimun Unit Load"/>
+                        </group>
+                        <group>
+                            <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                            <field name = "parent_course" string = "Parent Course"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string = "Subject" name = "Subject">
+                            <field name = "subject_id" nolabel = "1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View for Academic Coure of Student Management System -->
+    <record id = "academic_course_menu_kanban_view" model = "ir.ui.view">
+        <field name = "name">academic.course.menu.kanban.view</field>
+        <field name = "model">academic.course</field>
+        <field name = "arch" type = "xml">
+            <kanban class = "o_kanban_mobile">
+                <field name = "name" string = "Course Name"/>
+                <field name = "code" string = "Course Code"/>
+                <field name = "minimun_unit" string = "Minimun Unit Load"/>
+                <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                <field name = "parent_course" string = "Parent Course"/>
+                <templates>
+                    <t t_name = "kanban-box">
+                        <div t-attf-class = "oe_kanban_global_click">
+                            <div class = "oe_kanban_details">
+                                <field name = "name" string = "Course Name"/>
+                                <field name = "code" string = "Course Code"/>
+                                <field name = "minimun_unit" string = "Minimun Unit Load"/>
+                                <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                                <field name = "parent_course" string = "Parent Course"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id = "academic_course_action" model = "ir.actions.act_window">
+        <field name = "name">Academic Course</field>
+        <field name = "type">ir.actions.act_window</field>
+        <field name = "res_model">academic.course</field>
+        <field name = "view_mode">list,form,kanban</field>
+    </record>
+    <!-- Academic Course Management Menu under the Configuration Menu -->
+    <menuitem id = "academic_course_management"
+                name = "Academic Coure Management"
+                parent = "student_management_config_menu"
+                sequence = "2"/>
+
+    <!-- Academic Course Menu under the Academic Course Management Menu -->
+    <menuitem id = "academic_course"
+                name = "Academic Course"
+                parent = "academic_course_management"
+                action = "academic_course_action"
+                sequence = "1"/>
+</odoo>

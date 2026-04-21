@@ -1,0 +1,71 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <!-- List View for Academic Branch of the Student Management System -->
+    <record id = "academic_branch_list_view" model = "ir.ui.view">
+        <field name = "name">academic.branch.list.view</field>
+        <field name = "model">academic.branch</field>
+        <field name = "arch" type = "xml">
+            <list>
+                <field name = "name" string = "Branch Name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Academic Branch of the Student Management System -->
+    <record id = "academic_branch_form_view" model = "ir.ui.view">
+        <field name = "name">academic.branch.form.view</field>
+        <field name = "model">academic.branch</field>
+        <field name = "arch" type = "xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name = "name" string = "Branch Name"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View for Academic Branch of the Student Management System -->
+    <record id = "academic_branch_kanban_view" model = "ir.ui.view">
+        <field name = "name">academic.branch.kanba.view</field>
+        <field name = "model">academic.branch</field>
+        <field name = "arch" type = "xml">
+            <kanban class = "o_kanban_mobile">
+                <field name = "name" string = "Branch Name"/>
+                <templates>
+                    <t t_name = "kanban-box">
+                        <div t-attf-class = "oe_kanban_global_click">
+                            <div class = "oe_kanban_details">
+                                <field name = "name" string = "Branch Name"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id = "academic_branch_action" model = "ir.actions.act_window">
+        <field name = "name">Academic Branch</field>
+        <field name = "type">ir.actions.act_window</field>
+        <field name = "res_model">academic.branch</field>
+        <field name = "view_mode">list,form,kanban</field>
+    </record>
+
+    <!-- Academic Department And Branch Menu under the Configuration Menu -->
+    <menuitem id = "academic_department_and_branch"
+                name = "Academic Department And Branch"
+                parent = "student_management_config_menu"
+                sequence = "3"/>
+
+    <!-- Academic Branch Menu under the Academic Department And Branch Menu -->
+    <menuitem id = "academic_branch"
+                name = "Academic Branch"
+                parent = "academic_department_and_branch"
+                action = "academic_branch_action"
+                sequence = "3"/>
+</odoo>

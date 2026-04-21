@@ -1,11 +1,19 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 
-access_student_management_branch,access.student.management.branch,model_student_management_branch,base.group_user,1,1,1,1
+access_academic_team_structure,access.academic.team.structure,model_academic_team_structure,base.group_user,1,1,1,1
 
-access_student_management_course,access.student.management.course,model_student_management_course,base.group_user,1,1,1,1
+access_academic_year,access.academic.year,model_academic_year,base.group_user,1,1,1,1
 
-access_student_management_room,access.student.management.room,model_student_management_room,base.group_user,1,1,1,1
+access_academic_team,access.academic.team,model_academic_team,base.group_user,1,1,1,1
 
-access_teacher_info,access.teacher.info,model_teacher_info,base.group_user,1,1,1,1
+access_academic_course,access.academic.course,model_academic_course,base.group_user,1,1,1,1
 
-access_teacher_schedule,access.teacher.schedule,model_teacher_schedule,base.group_user,1,1,1,1
+access_academic_subject,access.academic.subject,model_academic_subject,base.group_user,1,1,1,1
+
+access_academic_batch,access.academic.batch,model_academic_batch,base.group_user,1,1,1,1
+
+access_academic_department,access.academic.department,model_academic_department,base.group_user,1,1,1,1
+
+access_academic_branch,access.academic.branch,model_academic_branch,base.group_user,1,1,1,1
+
+access_admission_register,access.admission.register,model_admission_register,base.group_user,1,1,1,1
