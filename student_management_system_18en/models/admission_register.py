@@ -1,5 +1,5 @@
 from odoo import models,fields,api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError,UserError
 
 class AdmissionRegister(models.Model):
     _name = "admission.register"
@@ -29,7 +29,7 @@ class AdmissionRegister(models.Model):
                               string = "State", default = "draft", tracking = True)
     
     def action_submit(self):
-        self.state = 'done'
+        self.state = 'confirmed'
 
     def action_draft(self):
         self.state = 'draft'
@@ -38,8 +38,8 @@ class AdmissionRegister(models.Model):
     def _check_constrains(self):
         for record in self:
             if record.start_date > record.end_date:
-                raise ValidationError("The Start Date cannot be greater than the End Date.")
+                raise UserError("The Start Date cannot be greater than the End Date.")
             if record.maximun_admission < record.minimun_admission:
-                raise ValidationError("The Maximun No. of Admission cannot be less than the Minimun No. of Admission.")
+                raise UserError("The Maximun No. of Admission cannot be less than the Minimun No. of Admission.")
             if record.required_age <= 4:
-                raise ValidationError("Age should not less than 4!")
+                raise UserError("Age should not less than 4!")

@@ -2,10 +2,12 @@
 <odoo>
                 <!-- Main Menu -->
         <menuitem id = "student_management_main_menu_root" 
-                name ="Student Management"/>
+                name ="Student Management"
+                web_icon = "student_management_system_18en,static/description/icon.png"/>
 
                 <!-- Configuration Menu  -->
         <menuitem id = "student_management_config_menu" 
               name ="Configuration" 
-              parent ="student_management_main_menu_root"/>
+              parent ="student_management_main_menu_root"
+              />
 </odoo>

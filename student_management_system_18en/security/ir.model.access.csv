@@ -17,3 +17,5 @@ access_academic_department,access.academic.department,model_academic_department,
 access_academic_branch,access.academic.branch,model_academic_branch,base.group_user,1,1,1,1
 
 access_admission_register,access.admission.register,model_admission_register,base.group_user,1,1,1,1
+
+access_admission,access.admission,model_admission,base.group_user,1,1,1,1

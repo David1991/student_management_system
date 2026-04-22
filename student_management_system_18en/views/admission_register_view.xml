@@ -30,9 +30,10 @@
                 <form>
                     <header>
                         <button name = "action_submit"
-                                id = "invoice" string = "Submit"
+                                id = "submit" string = "Submit"
                                 class = "btn-primary"
-                                type = "object"/>
+                                type = "object"
+                                invisible = "state != 'draft' "/>
 
                         <button name = "action_draft"
                                 id = "draft" string = "Set to Draft"
@@ -44,19 +45,20 @@
                     <sheet>
                         <group>
                             <group>
-                                <field name = "name" string = "Name"/>
-                                <field name = "start_date" string = "Start Date"/>
-                                <field name = "maximun_admission" string = "Maximun No. of Admission"/>
-                                <field name = "course_fees" string = "Course Fees"/>
-                                <field name = "required_age" string = "Minimun Required Age(Years)"/>
-                                <field name = "package_plan" string = "Package Plan"/>
+                                <field name = "name" string = "Name" readonly = "state not in ['draft']"/>
+                                <field name = "start_date" string = "Start Date" readonly = "state not in ['draft']"/>
+                                <field name = "maximun_admission" string = "Maximun No. of Admission" readonly = "state not in ['draft']"/>
+                                <field name = "product_id" readonly = "state not in ['draft']"/>
+                                <field name = "course_fees" string = "Course Fees" readonly = "state not in ['draft']"/>
+                                <field name = "required_age" string = "Minimun Required Age(Years)" readonly = "state not in ['draft']" invisible = "state != 'draft' "/>
+                                <field name = "package_plan" string = "Package Plan" readonly = "state not in ['draft']"/>
                             </group>
                             <group>
-                                <field name = "course" string = "Course"/>
-                                <field name = "end_date" string = "End Date"/>
-                                <field name = "minimun_admission" string = "Minimun No. of Admission"/>
-                                <field name = "company" string = "Company"/>
-                                <field name = "academic_years" string = "Academic Years"/>
+                                <field name = "course" string = "Course" readonly = "state not in ['draft']"/>
+                                <field name = "end_date" string = "End Date" readonly = "state not in ['draft']"/>
+                                <field name = "minimun_admission" string = "Minimun No. of Admission" readonly = "state not in ['draft']"/>
+                                <field name = "company" string = "Company" readonly = "state not in ['draft']"/>
+                                <field name = "academic_years" string = "Academic Years" readonly = "state not in ['draft']"/>
                             </group>
                         </group>
                     </sheet>

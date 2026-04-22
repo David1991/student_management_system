@@ -11,3 +11,4 @@ from . import academic_department
 from . import academic_branch
 from . import teacher
 from . import admission_register
+from . import admission

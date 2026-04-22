@@ -1,0 +1,81 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <data>
+        <!-- List View for Admission of the Student Management System -->
+        <record id = "admission_list_view" model = "ir.ui.view">
+            <field name = "name">admission.list.view</field>
+            <field name = "model">admission</field>
+            <field name = "arch" type = "xml">
+                <list>
+                    <field name = "title"/>
+                    <field name = "name"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View for Admission of the Student Management System -->
+        <record id = "admission_form_view" model = "ir.ui.view">
+            <field name = "name">admission.form.view</field>
+            <field name = "model">admission</field>
+            <field name = "arch" type = "xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name = "title" placeholder = "Title"/>
+                                <field name = "name" placeholder = "Enter The Name"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string = "Admission Detail" name = "admission_detail">
+                                <group>
+                                    <group>
+                                        <field name = "admission_register" string = "Admission Register"/>
+                                        <field name = "batch" string = "Batch"/>
+                                        <field name = "application_date" string = "Application Date"/>
+                                        <field name = "course" string = "Course"/>
+                                        <field name = "course_teacher" string = "Course Teacher"/>
+                                        <field name = "discount" string = "Discount(%)"/>
+                                    </group>
+                                    <group>
+                                        <field name = "admission_date" string = "Admission Date"/>
+                                        <field name = "class_type" string = "Online Class or Campus"/>
+                                        <field name = "fees" string = "Fees"/>
+                                        <field name = "fees_term" string = "Fees Term"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string = "Educational Detail" name = "educational_detail">
+
+                            </page>
+                            <page string = "Personal Detail" name = "personal_detail">
+
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id = "admission_action" model = "ir.actions.act_window">
+            <field name = "name">Admission</field>
+            <field name = "type">ir.actions.act_window</field>
+            <field name = "res_model">admission</field>
+            <field name = "view_mode">list,form</field>
+        </record>
+
+        <!-- Admission Menu under the Student Management System Menu -->
+        <menuitem id = "admission_menu"
+                    name = "Admission"
+                    parent = "student_management_main_menu_root"
+                    sequence = "1"/>
+
+        <!-- Admission under the Admission Menu -->
+        <menuitem id = "admission"
+                    name = "Admission"
+                    parent = "admission_menu"
+                    action = "admission_action"
+                    sequence = "1"/>
+    </data>
+</odoo>
