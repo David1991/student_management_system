@@ -28,11 +28,13 @@
                             <field name = "name" string = "Batch Name"/>
                             <field name = "start_date" string = "Start Date"/>
                             <field name = "course" string = "Course"/>
+                            <field name = "minimun_unit" string = "Minimun Unit Load"/>
                         </group>
                         <group>
                             <field name = "code" string = "Code"/>
                             <field name = "end_date" string = "End Date"/>
                             <field name = "analyic_account" string = "Analyic Account"/>
+                            <field name = "maximun_unit" string = "Maximun Unit Load"/>
                         </group>
                     </group>
                 </sheet>

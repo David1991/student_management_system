@@ -8,4 +8,4 @@ class AcademicYear(models.Model):
     name = fields.Char(string = "Academic Year", required = True, tracking = True)
     start_date = fields.Date(string = "Start Date", required = True, tracking = True)
     end_date = fields.Date(string = "End Date", required = True, tracking = True)
-    structure = fields.Char(string = "Team Structure", required = True, tracking = True)
+    structure = fields.Many2one("academic.team.structure", string = "Team Structure", tracking = True)

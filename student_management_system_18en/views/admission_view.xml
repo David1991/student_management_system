@@ -19,29 +19,39 @@
             <field name = "model">admission</field>
             <field name = "arch" type = "xml">
                 <form>
+                    <header>
+                        <button name = "action_submit"
+                                id = "submit" string = "Submit"
+                                class = "btn-primary"
+                                type = "object"
+                                invisible = "state != 'draft' "/>
+
+                        <field name = "state" widget = "statusbar" readonly = "1"/>
+                    </header>
+
                     <sheet>
                         <group>
                             <group>
-                                <field name = "title" placeholder = "Title"/>
-                                <field name = "name" placeholder = "Enter The Name"/>
+                                <field name = "title" placeholder = "Title" readonly = "state not in ['draft']"/>
+                                <field name = "name" placeholder = "Enter The Name" readonly = "state not in ['draft']"/>
                             </group>
                         </group>
                         <notebook>
                             <page string = "Admission Detail" name = "admission_detail">
                                 <group>
                                     <group>
-                                        <field name = "admission_register" string = "Admission Register"/>
-                                        <field name = "batch" string = "Batch"/>
-                                        <field name = "application_date" string = "Application Date"/>
-                                        <field name = "course" string = "Course"/>
-                                        <field name = "course_teacher" string = "Course Teacher"/>
-                                        <field name = "discount" string = "Discount(%)"/>
+                                        <field name = "admission_register" string = "Admission Register" readonly = "state not in ['draft']"/>
+                                        <field name = "batch" string = "Batch" readonly = "state not in ['draft']"/>
+                                        <field name = "application_date" string = "Application Date" readonly = "state not in ['draft']"/>
+                                        <field name = "course" string = "Course" readonly = "state not in ['draft']"/>
+                                        <field name = "course_teacher" string = "Course Teacher" readonly = "state not in ['draft']"/>
+                                        <field name = "discount" string = "Discount(%)" readonly = "state not in ['draft']"/>
                                     </group>
                                     <group>
-                                        <field name = "admission_date" string = "Admission Date"/>
-                                        <field name = "class_type" string = "Online Class or Campus"/>
-                                        <field name = "fees" string = "Fees"/>
-                                        <field name = "fees_term" string = "Fees Term"/>
+                                        <field name = "admission_date" string = "Admission Date" readonly = "state not in ['draft']"/>
+                                        <field name = "class_type" string = "Online Class or Campus" readonly = "state not in ['draft']"/>
+                                        <field name = "fees" string = "Fees" readonly = "state not in ['draft']"/>
+                                        <field name = "fees_term" string = "Fees Term" readonly = "state not in ['draft']"/>
                                     </group>
                                 </group>
                             </page>
