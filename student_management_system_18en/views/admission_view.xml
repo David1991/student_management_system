@@ -37,6 +37,7 @@
                             </group>
                         </group>
                         <notebook>
+                            <!-- Notebook for Admission Deatil -->
                             <page string = "Admission Detail" name = "admission_detail">
                                 <group>
                                     <group>
@@ -45,7 +46,8 @@
                                         <field name = "application_date" string = "Application Date" readonly = "state not in ['draft']"/>
                                         <field name = "course" string = "Course" readonly = "state not in ['draft']"/>
                                         <field name = "course_teacher" string = "Course Teacher" readonly = "state not in ['draft']"/>
-                                        <field name = "discount" string = "Discount(%)" readonly = "state not in ['draft']"/>
+                                        <field name = "discount" string = "Discount(%)" widget = "percentage" readonly = "state not in ['draft']"/>
+                                        <field name = "already_student" string = "Already Student" readonly = "state not in ['draft']"/>
                                     </group>
                                     <group>
                                         <field name = "admission_date" string = "Admission Date" readonly = "state not in ['draft']"/>
@@ -55,11 +57,59 @@
                                     </group>
                                 </group>
                             </page>
+                            <!-- Notebook for Educational Deatil -->
                             <page string = "Educational Detail" name = "educational_detail">
-
+                                <group>
+                                    <group>
+                                        <field name = "sale_person" readonly = "state not in ['draft']"/>
+                                        <field name = "source" readonly = "state not in ['draft']"/>
+                                        <field name = "prev_institute" readonly = "state not in ['draft']"/>
+                                        <field name = "prev_result" readonly = "state not in ['draft']"/>
+                                        <field name = "question_1" readonly = "state not in ['draft']"/>
+                                        <field name = "question_2" readonly = "state not in ['draft']"/>
+                                        <field name = "question_3" readonly = "state not in ['draft']"/>
+                                    </group>
+                                    <group>
+                                        <field name = "prev_course" readonly = "state not in ['draft']"/>
+                                        <field name = "study_goal" readonly = "state not in ['draft']"/>
+                                    </group>
+                                </group>
                             </page>
+                            <!-- Notebook for Personal Deatil -->
                             <page string = "Personal Detail" name = "personal_detail">
-
+                                <group>
+                                    <div style="width: 100%; border-bottom: 1px solid #c3bfbf; font-weight: bold; padding-bottom: 4px;">
+                                        STUDENT INFORMATION
+                                    </div>    
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name = "passport" readonly = "state not in ['draft']"/>
+                                        <field name = "nrc" readonly = "state not in ['draft']"/>
+                                        <field name = "gender" readonly = "state not in ['draft']"/>
+                                        <field name = "email" readonly = "state not in ['draft']"/>
+                                        <field name = "address" readonly = "state not in ['draft']"/>
+                                    </group>
+                                    <group>
+                                        <field name = "age" readonly = "state not in ['draft']"/>
+                                        <field name = "birth" readonly = "state not in ['draft']"/>
+                                        <field name = "phone" readonly = "state not in ['draft']"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <div style="width: 100%; border-bottom: 1px solid #c3bfbf; font-weight: bold; padding-bottom: 4px;">
+                                        PARENT INFORMATION
+                                    </div>    
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name = "guardian" readonly = "state not in ['draft'] "/>
+                                        <field name = "parent_contact" readonly = "state not in ['draft'] "/>
+                                    </group>
+                                    <group>
+                                        <field name = "income" readonly = "state not in ['draft'] "/>
+                                    </group>
+                                </group>
                             </page>
                         </notebook>
                     </sheet>
