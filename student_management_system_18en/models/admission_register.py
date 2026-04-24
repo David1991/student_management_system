@@ -27,13 +27,11 @@ class AdmissionRegister(models.Model):
                               ('closed', "Closed"),
                               ('cancelled', 'Cancelled')],
                               string = "State", default = "draft", tracking = True)
-    
+    # For Submit Button
     def action_submit(self):
         self.state = 'confirmed'
 
-    def action_draft(self):
-        self.state = 'draft'
-
+    # Method for required age
     @api.constrains('required_age') 
     def _check_constrains(self):
         for record in self:

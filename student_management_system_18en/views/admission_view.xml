@@ -21,12 +21,24 @@
                 <form>
                     <header>
                         <button name = "action_submit"
-                                id = "submit" string = "Submit"
+                                id = "submitted" string = "Submit"
                                 class = "btn-primary"
                                 type = "object"
                                 invisible = "state != 'draft' "/>
 
-                        <field name = "state" widget = "statusbar" readonly = "1"/>
+                        <button name = "action_enroll"
+                                id = "confirmed" string = "Enroll"
+                                class = "btn-success"
+                                type = "object"
+                                invisible = "state != 'submitted' "/>
+
+                        <button name = "action_invoice"
+                                id = "invoice" string = "Invoice"
+                                class = "btn-primary"
+                                type = "object"
+                                invisible = "state not in ['confirmed', 'admission_confirm']"/>
+
+                        <field name = "state" widget = "statusbar" options = "{'clickable' : '1', 'fold_field' : 'fold'}"/>
                     </header>
 
                     <sheet>
@@ -77,11 +89,7 @@
                             </page>
                             <!-- Notebook for Personal Deatil -->
                             <page string = "Personal Detail" name = "personal_detail">
-                                <group>
-                                    <div style="width: 100%; border-bottom: 1px solid #c3bfbf; font-weight: bold; padding-bottom: 4px;">
-                                        STUDENT INFORMATION
-                                    </div>    
-                                </group>
+                                <separator string = "STUDENT INFORMATION"/>
                                 <group>
                                     <group>
                                         <field name = "passport" readonly = "state not in ['draft']"/>
@@ -96,11 +104,7 @@
                                         <field name = "phone" readonly = "state not in ['draft']"/>
                                     </group>
                                 </group>
-                                <group>
-                                    <div style="width: 100%; border-bottom: 1px solid #c3bfbf; font-weight: bold; padding-bottom: 4px;">
-                                        PARENT INFORMATION
-                                    </div>    
-                                </group>
+                                <separator string = "PARENT INFORMATION"/>
                                 <group>
                                     <group>
                                         <field name = "guardian" readonly = "state not in ['draft'] "/>

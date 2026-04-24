@@ -58,6 +58,14 @@ class Admission(models.Model):
     guardian = fields.Char(string = "Guardian", tracknig = True)
     income = fields.Float(string = "Family Income")
 
-    # For Button and Statusbar
+    # For Submit Button 
     def action_submit(self):
         self.state = 'submitted'
+
+    # For Enroll Button
+    def action_enroll(self):
+        self.state = 'confirmed'
+
+    # For Invoice Button
+    def action_invoice(self):
+        self.state = 'invoice'

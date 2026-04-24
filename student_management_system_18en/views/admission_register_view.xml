@@ -35,11 +35,7 @@
                                 type = "object"
                                 invisible = "state != 'draft' "/>
 
-                        <button name = "action_draft"
-                                id = "draft" string = "Set to Draft"
-                                type = "object"/>
-
-                        <field name = "state" widget = "statusbar" readonly = "1"/>
+                        <field name = "state" widget = "statusbar" options = "{'clickable' : '1', 'fold_field' : 'fold'}"/>
                     </header>
 
                     <sheet>
