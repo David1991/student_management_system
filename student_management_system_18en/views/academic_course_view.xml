@@ -10,6 +10,7 @@
                 <field name = "code" string = "Course Code"/>
                 <field name = "minimun_unit" string = "Minimun Unit Load"/>
                 <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                <field name = "total_fee"/>
                 <field name = "parent_course" string = "Parent Course"/>
             </list>
         </field>
@@ -30,6 +31,7 @@
                         </group>
                         <group>
                             <field name = "maximun_unit" string = "Maximun Unit Load"/>
+                            <field name = "total_fee"/>
                             <field name = "parent_course" string = "Parent Course"/>
                         </group>
                     </group>

@@ -27,19 +27,18 @@ Long description of module's purpose
         'views/academic_team_structure_view.xml',
         'views/academic_year_view.xml',
         'views/academic_team_view.xml',
-
         'views/academic_course_view.xml',
         'views/academic_subject_view.xml',
 
         'views/academic_batch_view.xml',
         'views/academic_department_view.xml',
         'views/academic_branch_view.xml',
-
         'views/teacher_view.xml',
-
         'views/admission_register_view.xml',
-        'views/admission_view.xml',
 
+        'views/admission_view.xml',
+        'views/res_partner_inherit_view.xml',
+        'views/account_move_inherit_view.xml',
         'views/student_management_menu_view.xml',
         
         'views/views.xml',

@@ -23,7 +23,7 @@ class Admission(models.Model):
     admission_register = fields.Many2one("admission.register", tracking = True)
     batch = fields.Many2one(related = "admission_register.batch", tracking = True)
     course = fields.Many2one(related = "admission_register.course", tracking = True)
-    fees = fields.Float(related = "admission_register.course_fees", tracking = True)
+    fees = fields.Float(related = "admission_register.total_fees", tracking = True)
     application_date = fields.Datetime(string = "Application Date", required = True, tracking = True)
     admission_date = fields.Date(string = "Admission Date", required = True, tracking = True)
     class_type = fields.Selection(selection = [('online_class', "Online Class"),
@@ -31,8 +31,9 @@ class Admission(models.Model):
                                                tracking = True)
     fees_term = fields.Selection(related = "admission_register.package_plan", tracking = True)
     course_teacher = fields.Many2one("hr.employee", tracking = True)
-    discount = fields.Float(string = "Discount")
+    discount = fields.Float(related = "admission_register.discount", string = "Discount(%)")
     already_student = fields.Boolean(string = "Already Student")
+    student_id = fields.Char(string = "Student ID", required = True, tracking = True)
 
     # For Educational Detail
     sale_person = fields.Char(string = "Sale Team Person", tracking = True)
@@ -66,6 +67,58 @@ class Admission(models.Model):
     def action_enroll(self):
         self.state = 'confirmed'
 
+    def action_admission_confirm(self):
+        
+        print ('*********')
+        partner = self.env['res.partner'].search([('name', '=', self.name), ('student_id', '=', 'self.student_id')], limit = 1)
+        if not partner:
+            print("---------------------------------")
+            self.env['res.partner'].create({
+                'name' : self.name,
+                'student_id' : self.student_id,
+                'email' : self.email,
+                'phone' : self.phone,
+                'is_student' : True,
+            })
+        
+        self.state = 'admission_confirm'
+
     # For Invoice Button
     def action_invoice(self):
-        self.state = 'invoice'
+        partner = self.env['res.partner'].search([('name', '=', self.name),
+        ('student_id', '=', self.student_id)], limit=1)
+
+        print ("partner is", partner.id, partner.name, partner.student_id)
+        
+
+        admission_id  =self.env['admission.register'].search([('name', '=', self.admission_register.name)])
+        if admission_id:
+            print (admission_id.id, admission_id.name, admission_id.course.name, admission_id.course.id)
+            invoice_line_vals = []
+            invoice_line_vals.append((
+                0,
+                0,
+                {   
+                    # "product_id" : admission_id.product_id.id,
+                    "product_id" : admission_id.course.id,
+                    # "price_unit" : admission_id.product_id.lst_price,
+                    "price_unit" : admission_id.total_fees,
+                    "quantity" : 1,
+                }
+            ))
+        else:
+            print ("Not found")
+
+        invoice = self.env["account.move"].create({
+            'partner_id' : partner.id,
+            'move_type' : 'out_invoice',
+            'student_id' : partner.student_id,
+            'invoice_line_ids' : invoice_line_vals,
+
+        })
+        if invoice:
+            print ("Invoice creation is success.")   
+        else :
+            print ("Invoice creation is not success.") 
+        # self.state = 'invoice'
+        # return invoice

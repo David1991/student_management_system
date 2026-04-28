@@ -11,7 +11,7 @@ class AcademicBatch(models.Model):
     end_date = fields.Date(string = "End Date", required = True, tracking = True)
     course = fields.Many2one("academic.course", string = "Course", tracking = True)
     code = fields.Char(related = "course.code", string = "Code", required = True, tracking = True)
-    analyic_account = fields.Char(string = "Analyic Account", trackinf = True)
+    analyic_account = fields.Char(string = "Analyic Account", tracking = True)
     maximun_unit = fields.Float(related = "course.maximun_unit", string = "Maximun Unit Load", tracking = True)
     minimun_unit = fields.Float(related = "course.minimun_unit", string = "Minimun Unit Load", tracking = True)
 

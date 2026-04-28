@@ -7,8 +7,19 @@
             <field name = "model">admission</field>
             <field name = "arch" type = "xml">
                 <list>
+                    <field name = "admission_register" string = "Student Application Number"/>
+                    <field name = "student_id"/>
                     <field name = "title"/>
                     <field name = "name"/>
+                    <field name = "admission_date"/>
+                    <field name = "application_date"/>
+                    <field name = "course"/>
+                    <field name = "batch"/>
+                    <field name = "state"/>
+                    <field name = "fees" optional = "hide"/>
+                    <field name = "class_type" optional = "hide"/>
+                    <field name = "course_teacher" optional = "hide"/>
+                    <field name = "discount" optional = "hide"/>
                 </list>
             </field>
         </record>
@@ -31,6 +42,11 @@
                                 class = "btn-success"
                                 type = "object"
                                 invisible = "state != 'submitted' "/>
+
+                        <button name = "action_admission_confirm"
+                                id = "admission_confirm" string = "Admission Confirmed"
+                                class = "btn-success"
+                                type = "object"/>
 
                         <button name = "action_invoice"
                                 id = "invoice" string = "Invoice"
@@ -62,6 +78,7 @@
                                         <field name = "already_student" string = "Already Student" readonly = "state not in ['draft']"/>
                                     </group>
                                     <group>
+                                        <field name = "student_id" string = "Student ID" readonly = "state not in ['draft']"/>
                                         <field name = "admission_date" string = "Admission Date" readonly = "state not in ['draft']"/>
                                         <field name = "class_type" string = "Online Class or Campus" readonly = "state not in ['draft']"/>
                                         <field name = "fees" string = "Fees" readonly = "state not in ['draft']"/>

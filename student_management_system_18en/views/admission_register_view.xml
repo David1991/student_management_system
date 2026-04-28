@@ -10,9 +10,10 @@
                     <field name = "name" string = "Name"/>
                     <field name = "start_date" string = "Start Date"/>
                     <field name = "maximun_admission" string = "Maximun No. of Admission"/>
-                    <field name = "course_fees" string = "Course Fees"/>
+                    <field name = "total_fees" string = "Total Fees"/>
                     <field name = "required_age" string = "Minimun Required Age(Years)" optional = "hide"/>
                     <field name = "package_plan" string = "Package Plan" optional = "hide"/>
+                    <field name = "discount" optional = "hide"/>
                     <field name = "course" string = "Course"/>
                     <field name = "end_date" string = "End Date"/>
                     <field name = "minimun_admission" string = "Minimun No. of Admission"/>
@@ -39,6 +40,12 @@
                     </header>
 
                     <sheet>
+                        <div class = "oe_button_box" name = "button_box">
+                            <button class = "oe_stat_button" name = "action_open_student" type = "object" icon = "fa-id-card" style = "border_right : 1px solid;">
+                                <field string = "Applications" name = "application_count" widget = "statinfo"/>
+                            </button>
+                        </div>
+
                         <group>
                             <group>
                                 <field name = "name" string = "Name" readonly = "state not in ['draft']"/>
@@ -47,10 +54,11 @@
                                 <field name = "maximun_admission" string = "Maximun No. of Admission" readonly = "state not in ['draft']"/>
                                 <field name = "required_age" string = "Minimun Required Age(Years)" readonly = "state not in ['draft']" invisible = "state != 'draft' "/>
                                 <field name = "package_plan" string = "Package Plan" readonly = "state not in ['draft']"/>
+                                <field name = "discount" widget = "percentage" readonly = "state not in ['draft']"/>
                             </group>
                             <group>
                                 <field name = "course" string = "Course" readonly = "state not in ['draft']"/>
-                                <field name = "course_fees" string = "Course Fees" readonly = "state not in ['draft']"/>
+                                <field name = "total_fees" string = "Total Fees" readonly = "state not in ['draft']"/>
                                 <field name = "end_date" string = "End Date" readonly = "state not in ['draft']"/>
                                 <field name = "minimun_admission" string = "Minimun No. of Admission" readonly = "state not in ['draft']"/>
                                 <field name = "company" string = "Company" readonly = "state not in ['draft']"/>
