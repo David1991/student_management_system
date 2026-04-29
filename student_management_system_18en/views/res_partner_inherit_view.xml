@@ -11,6 +11,19 @@
                     <label for = "is_student"/>
                     <field name = "student_id" readonly = "1" style = "color : red"/>
                 </xpath>
+                <xpath expr = "//field[@name='vat']" position = "after">
+                    <field name = "passport"/>
+                    <field name = "nrc"/>
+                    <field name = "gender"/>
+                    <field name = "parent_contact"/>
+                    <field name = "guardian"/>
+                    <field name = "income"/>
+                </xpath>
+                <xpath expr = "//field[@name='function']" position = "before">
+                    <field name = "age"/>
+                    <field name = "birth"/>
+                    <field name = "address"/>
+                </xpath>
             </field>
         </record>
     </data>

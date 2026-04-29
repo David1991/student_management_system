@@ -23,6 +23,7 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'data/ir_sequence_view.xml',
         
         'views/academic_team_structure_view.xml',
         'views/academic_year_view.xml',
@@ -40,6 +41,7 @@ Long description of module's purpose
         'views/res_partner_inherit_view.xml',
         'views/account_move_inherit_view.xml',
         'views/student_management_menu_view.xml',
+        
         
         'views/views.xml',
         'views/templates.xml',

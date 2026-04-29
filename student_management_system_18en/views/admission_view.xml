@@ -7,7 +7,7 @@
             <field name = "model">admission</field>
             <field name = "arch" type = "xml">
                 <list>
-                    <field name = "admission_register" string = "Student Application Number"/>
+                    <field name = "sequence"/>
                     <field name = "student_id"/>
                     <field name = "title"/>
                     <field name = "name"/>
@@ -60,6 +60,7 @@
                     <sheet>
                         <group>
                             <group>
+                                <field name = "sequence"/>
                                 <field name = "title" placeholder = "Title" readonly = "state not in ['draft']"/>
                                 <field name = "name" placeholder = "Enter The Name" readonly = "state not in ['draft']"/>
                             </group>
@@ -76,6 +77,10 @@
                                         <field name = "course_teacher" string = "Course Teacher" readonly = "state not in ['draft']"/>
                                         <field name = "discount" string = "Discount(%)" widget = "percentage" readonly = "state not in ['draft']"/>
                                         <field name = "already_student" string = "Already Student" readonly = "state not in ['draft']"/>
+                                        <field name="already_student_id" 
+                                                invisible="not already_student"
+                                                readonly = "state not in ['draft']" 
+                                                placeholder="Search existing student name..."/>
                                     </group>
                                     <group>
                                         <field name = "student_id" string = "Student ID" readonly = "state not in ['draft']"/>
@@ -116,7 +121,7 @@
                                         <field name = "address" readonly = "state not in ['draft']"/>
                                     </group>
                                     <group>
-                                        <field name = "age" readonly = "state not in ['draft']"/>
+                                        <field name = "age" readonly = "1"/>
                                         <field name = "birth" readonly = "state not in ['draft']"/>
                                         <field name = "phone" readonly = "state not in ['draft']"/>
                                     </group>
