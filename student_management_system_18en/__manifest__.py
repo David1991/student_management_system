@@ -41,7 +41,15 @@ Long description of module's purpose
         'views/res_partner_inherit_view.xml',
         'views/account_move_inherit_view.xml',
         'views/student_management_menu_view.xml',
+        'views/student_profile_view.xml',
         
+        'views/admission_search_view.xml',
+        'views/admission_register_search_view.xml',
+        'views/student_profile_search_view.xml',
+        'views/academic_course_search_view.xml',
+        'views/academic_subject_search_view.xml',
+
+        'views/academic_batch_search_view.xml',
         
         'views/views.xml',
         'views/templates.xml',

@@ -30,6 +30,7 @@ class AdmissionRegister(models.Model):
                               string = "State", default = "draft", tracking = True)
     discount = fields.Float(string = "Discount(%)", tracking = True)
     application_count = fields.Integer(string = "Applications", compute = "_compute_application_count")
+    active = fields.Boolean(default=True)
     
     # For Submit Button
     def action_submit(self):

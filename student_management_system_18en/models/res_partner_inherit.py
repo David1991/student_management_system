@@ -17,3 +17,4 @@ class ResPartnerInherit(models.Model):
     age = fields.Integer(string = "Age")
     phone = fields.Char(string = "Phone")
     passport = fields.Char(string = "Student's Passport Number")
+    

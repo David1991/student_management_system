@@ -16,7 +16,7 @@
             <field name = "name">Teacher</field>
             <field name = "type">ir.actions.act_window</field>
             <field name = "res_model">hr.employee</field>
-            <field name = "view_mode">list,form,kanban</field>
+            <field name = "view_mode">kanban,list,form</field>
 
             <field name = "domain">[('is_teacher', '=', True)]</field>
             <field name = "help" type = "html">
@@ -29,6 +29,6 @@
                     name = "Faculty"
                     parent = "student_management_main_menu_root"
                     action = "teacher_menu_action"
-                    sequence = "2"/>
+                    sequence = "3"/>
     </data>
 </odoo>

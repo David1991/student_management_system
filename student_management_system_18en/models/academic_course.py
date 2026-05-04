@@ -13,8 +13,8 @@ class AcademicCourse(models.Model):
     parent_course = fields.Many2one("academic.course", string = "Parent Course", tracking = True)
     subject_id = fields.Many2many("academic.subject")
     total_fee = fields.Float(string="Total Fee", compute="_compute_total_fee",
-    store=True
-    )
+    store=True)
+    active = fields.Boolean(default = True)
 
     @api.constrains('minimun_unit', 'maximun_unit') 
     def _check_constrains(self):

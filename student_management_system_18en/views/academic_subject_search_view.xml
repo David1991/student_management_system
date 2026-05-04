@@ -1,0 +1,25 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <record id = "academic_subject_search_view" model = "ir.ui.view">
+        <field name = "name">academic.subject.search.view</field>
+        <field name = "model">academic.subject</field>
+        <field name = "arch" type = "xml">
+            <search>
+                <field name = "name"/>
+                <field name = "type"/>
+                <field name = "subject_type"/>
+                <field name = "code"/>
+                <field name = "grade"/>
+                <field name = "products"/>
+                <field name = "sub_price"/>
+
+                <filter name = "archived" string = "Archived" domain = "[('active', '=', False)]"/>
+
+                    <group string = "Group By...">
+                        <filter string = "Type" name = "group_by_type" domain = "[]" context = "{'group_by' : 'type'}"/>
+                        <filter string = "Subject Type" name = "group_by_subject_type" domain = "[]" context = "{'group_by' : 'subject_type'}"/>
+                    </group>
+            </search>
+        </field>  
+    </record>
+</odoo>

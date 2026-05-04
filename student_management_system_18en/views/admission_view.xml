@@ -9,13 +9,13 @@
                 <list>
                     <field name = "sequence"/>
                     <field name = "student_id"/>
-                    <field name = "title"/>
+                    <field name = "titles"/>
                     <field name = "name"/>
                     <field name = "admission_date"/>
                     <field name = "application_date"/>
                     <field name = "course"/>
                     <field name = "batch"/>
-                    <field name = "state"/>
+                    <field name = "state" widget = "badge"/>
                     <field name = "fees" optional = "hide"/>
                     <field name = "class_type" optional = "hide"/>
                     <field name = "course_teacher" optional = "hide"/>
@@ -58,10 +58,13 @@
                     </header>
 
                     <sheet>
+                        <field name="active" invisible="1"/>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                invisible = "active == True"/>
                         <group>
                             <group>
                                 <field name = "sequence"/>
-                                <field name = "title" placeholder = "Title" readonly = "state not in ['draft']"/>
+                                <field name = "titles" placeholder = "Title" readonly = "state not in ['draft']"/>
                                 <field name = "name" placeholder = "Enter The Name" readonly = "state not in ['draft']"/>
                             </group>
                         </group>

@@ -1,5 +1,6 @@
 from odoo import models,fields,api
 from datetime import date
+from odoo.exceptions import UserError
 
 class Admission(models.Model):
     _name = "admission"
@@ -12,12 +13,13 @@ class Admission(models.Model):
                                           ('admission_confirm', 'Admission Comfirm'),
                                           ('invoice', 'Invoice'),
                                           ('done', 'Done')], default = 'draft',tracking = True)
-    title = fields.Selection(selection = [('doctor', 'Doctor'),
-                                          ('madam', 'Madam'),
-                                          ('miss', 'Miss'),
-                                          ('mister', 'Mister'),
-                                          ('professor', 'Professor')],
-                                          tracking = True)
+    # title = fields.Selection(selection = [('doctor', 'Doctor'),
+    #                                       ('madam', 'Madam'),
+    #                                       ('miss', 'Miss'),
+    #                                       ('mister', 'Mister'),
+    #                                       ('professor', 'Professor')],
+    #                                       tracking = True)
+    titles = fields.Many2one('res.partner.title', string='Title', tracking=True)
     name = fields.Char(required = True, tracking = True)
     sequence = fields.Char(string = "Application Number", copy = False, readonly = True, default = "New") 
     # For Admission Detail
@@ -37,6 +39,7 @@ class Admission(models.Model):
     student_id = fields.Char(string = "Student ID", copy = False, readonly = True, default = "New")
     # Add this field to Already Student
     already_student_id = fields.Many2one('res.partner', string="Choose Student", store = True, readonly = False, domain = [('is_student', '=', True)])
+    active = fields.Boolean(default = True)
 
     # For Educational Detail
     sale_person = fields.Char(string = "Sale Team Person", tracking = True)
@@ -68,7 +71,7 @@ class Admission(models.Model):
     @api.onchange('already_student_id')
     def _onchange_already_student_id(self):
         if self.already_student_id:
-            self.title = self.already_student_id.title
+            self.titles = self.already_student_id.title
             self.name = self.already_student_id.name
             self.student_id = self.already_student_id.student_id
             self.passport = self.already_student_id.passport
@@ -91,10 +94,20 @@ class Admission(models.Model):
                 today = date.today()
                 birth_date = record.birth
 
+                if birth_date > today:
+                    record.age = 0
+                    continue
+
                 record.age = today.year - birth_date.year - (
                     (today.month, today.day) < (birth_date.month, birth_date.day))
             else:
                 record.age = 0
+    # For Birth Date Error
+    @api.constrains('birth')
+    def _check_birth(self):
+        for record in self:
+            if record.birth and record.birth >= date.today():
+                raise UserError("Today and future dates are not allowed!")
 
     @api.model    
     def create(self, vals):    
@@ -124,6 +137,7 @@ class Admission(models.Model):
         if not partner:
             print("---------------------------------")
             self.env['res.partner'].create({
+                'title' : self.titles.id,
                 'name' : self.name,
                 'student_id' : self.student_id,
                 'email' : self.email,

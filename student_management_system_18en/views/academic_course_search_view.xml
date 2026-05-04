@@ -1,0 +1,21 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <record id = "academic_course_search_view" model = "ir.ui.view">
+        <field name = "name">academic.course.search.view</field>
+        <field name = "model">academic.course</field>
+        <field name = "arch" type = "xml">
+            <search>
+                <field name = "name"/>
+                <field name = "code"/>
+                <field name = "total_fee"/>
+
+                <filter name = "archived" string = "Archived" domain = "[('active', '=', False)]"/>
+
+                    <group string = "Group By...">
+                        <filter string = "Course Name" name = "group_by_course_name" domain = "[]" context = "{'group_by' : 'name'}"/>
+                        <filter string = "Course Code" name = "group_by_course_code" domain = "[]" context = "{'group_by' : 'code'}"/>
+                    </group>
+            </search>
+        </field>  
+    </record>
+</odoo>

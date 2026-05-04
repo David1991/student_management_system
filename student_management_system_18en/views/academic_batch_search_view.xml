@@ -1,0 +1,21 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <record id = "academic_batch_search_view" model = "ir.ui.view">
+        <field name = "name">academic.batch.search.view</field>
+        <field name = "model">academic.batch</field>
+        <field name = "arch" type = "xml">
+            <search>
+                <field name = "name"/>
+                <field name = "course"/>
+                <field name = "code"/>
+
+                <filter name = "archived" string = "Archived" domain = "[('active', '=', False)]"/>
+
+                    <group string = "Group By...">
+                        <filter string = "Batch Name" name = "group_by_batch_name" domain = "[]" context = "{'group_by' : 'name'}"/>
+                        <filter string = "Course" name = "group_by_course" domain = "[]" context = "{'group_by' : 'course'}"/>
+                    </group>
+            </search>
+        </field>  
+    </record>
+</odoo>

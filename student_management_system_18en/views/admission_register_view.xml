@@ -8,6 +8,7 @@
             <field name = "arch" type = "xml">
                 <list>
                     <field name = "name" string = "Name"/>
+                    <field name = "batch"/>
                     <field name = "start_date" string = "Start Date"/>
                     <field name = "maximun_admission" string = "Maximun No. of Admission"/>
                     <field name = "total_fees" string = "Total Fees"/>
@@ -17,6 +18,7 @@
                     <field name = "course" string = "Course"/>
                     <field name = "end_date" string = "End Date"/>
                     <field name = "minimun_admission" string = "Minimun No. of Admission"/>
+                    <field name = "state" widget = "badge"/>
                     <field name = "company" string = "Company" optional = "hide"/>
                     <field name = "academic_years" string = "Academic Years" optional = "hide"/>
                 </list>
@@ -45,6 +47,17 @@
                                 <field string = "Applications" name = "application_count" widget = "statinfo"/>
                             </button>
                         </div>
+
+                        <!-- Required Fields -->
+                        <field name="active" invisible="1"/>
+                        <field name="state" invisible="1"/>
+                        
+                        <!-- For Archived Ribbon -->
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible = "active == True"/>    
+                        <!-- For Done Ribbon -->
+                        <widget name="web_ribbon" title="Done" bg_color="bg-success" invisible = "state != 'done'"/>
+                        <!-- For Closed Ribbon -->
+                        <widget name="web_ribbon" title="Closed" bg_color="bg-dark" invisible = "state != 'closed'"/>
 
                         <group>
                             <group>

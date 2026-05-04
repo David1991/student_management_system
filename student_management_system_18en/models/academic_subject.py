@@ -15,3 +15,4 @@ class AcademicSubject(models.Model):
     grade = fields.Float(string = "Grade Weightage", required = True, tracking = True)
     products = fields.Many2one("product.product", string = "Products", required = True, tracking = True)
     sub_price = fields.Float(related = "products.lst_price", string = "Subject Price")
+    active = fields.Boolean(default = True)

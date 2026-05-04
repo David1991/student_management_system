@@ -1,0 +1,19 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+    <data>
+        <record id = "student_profile_menu_action" model = "ir.actions.act_window">
+            <field name = "name">Students</field>
+            <field name = "type">ir.actions.act_window</field>
+            <field name = "res_model">res.partner</field>
+            <field name = "view_mode">kanban,list,form</field>
+            <field name = "domain">[('is_student', '=', True)]</field>
+        </record>
+
+        <!-- Students Profile Menu under the Student Management System -->
+        <menuitem id = "student_profile_menu"
+                    name = "Students"
+                    parent = "student_management_main_menu_root"
+                    action = "student_profile_menu_action"
+                    sequence = "2"/>
+    </data>
+</odoo>
