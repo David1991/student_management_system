@@ -27,6 +27,7 @@
         <!-- Faculty Menu under the Student Management System -->
         <menuitem id = "teacher_menu"
                     name = "Faculty"
+                    groups = "student_management_system_18en.group_teacher_menu"
                     parent = "student_management_main_menu_root"
                     action = "teacher_menu_action"
                     sequence = "3"/>

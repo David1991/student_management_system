@@ -79,6 +79,7 @@
         <!-- Academic team under the Accademic Team Sturcture Menu -->
     <menuitem id = "academic_team_menu"
                 name = "Academic Team"
+                
                 parent = "academic_menu"
                 action = "academic_team_menu_action"
                 sequence = "3"/>

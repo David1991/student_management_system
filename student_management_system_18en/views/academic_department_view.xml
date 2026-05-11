@@ -65,6 +65,7 @@
     <!-- Academic Department Menu under the Academic Department And Branch Menu -->
     <menuitem id = "academic_department"
                 name = "Academic Department"
+                
                 parent = "academic_department_and_branch"
                 action = "academic_department_action"
                 sequence = "2"/>

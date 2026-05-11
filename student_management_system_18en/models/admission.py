@@ -196,5 +196,7 @@ class Admission(models.Model):
             print ("Invoice creation is not success.") 
         # self.state = 'invoice'
         # return invoice
-
+    @api.model
+    def auto_convert_cron(self):
+        print ("**************************************************")
         

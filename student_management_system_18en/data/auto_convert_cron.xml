@@ -1,0 +1,11 @@
+<odoo>
+    <record id = "auto_convert_cron" model = "ir.cron">
+        <field name = "name">Auto Convert Cron</field>
+        <field name = "model_id" ref = "student_management_system_18en.model_admission"/>
+        <field name = "state">code</field>
+        <field name = "code">model.auto_convert_cron()</field>
+        <field name = "active" eval = "True"/>
+        <field name = "interval_number">1</field>
+        <field name = "interval_type">minutes</field>
+    </record>
+</odoo>

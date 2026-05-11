@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <!-- Define a custom module category  -->
+        <record id="module_category_student_management" model="ir.module.category">
+            <field name="name">Student Management</field>
+            <field name="description">Student Management System</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Admin Group child -->
+        <record id="group_student_management_admin" model="res.groups">
+            <field name="name">Student Management Admin</field>
+            <field name="category_id" ref="module_category_student_management"/>
+        </record>
+
+        <!-- Reception Group child -->
+        <record id="group_student_management_reception" model="res.groups">
+            <field name="name">Student Management Reception</field>
+            <field name="category_id" ref="module_category_student_management"/>
+        </record>
+    </data>
+</odoo>

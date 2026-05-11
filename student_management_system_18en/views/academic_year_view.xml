@@ -82,6 +82,7 @@
         <!-- Academic Year under the Accademic Team Sturcture Menu -->
     <menuitem id = "academic_year_menu" 
                 name ="Academic Year" 
+                
                 parent ="academic_menu"
                 action = "academic_year_menu_action"
                 sequence = "2"/>

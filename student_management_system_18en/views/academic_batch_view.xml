@@ -92,6 +92,7 @@
     <!-- Academic Batch Menu under the Academic Department And Branch Menu -->
     <menuitem id = "academic_batch"
                 name = "Academic Batch"
+                
                 parent = "academic_department_and_branch"
                 action = "academic_batch_action"
                 sequence = "1"/>

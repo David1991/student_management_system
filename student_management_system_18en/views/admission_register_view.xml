@@ -100,6 +100,7 @@
         <!-- Admission Register Menu under the Admission Menu -->
         <menuitem id = "admission_register_menu"
                     name = "Admission Register"
+                    groups = "student_management_system_18en.group_admission_register_menu"
                     parent = "admission_menu"
                     action = "admission_register_menu_action"
                     sequence = "2"/>

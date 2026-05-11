@@ -94,6 +94,7 @@
     <!-- Academic Subject Menu under the Academic Course Management Menu -->
     <menuitem id = "academic_subject"
                 name = "Academic Subject"
+                
                 parent = "academic_course_management"
                 action = "academic_subject_action"
                 sequence = "2"/>

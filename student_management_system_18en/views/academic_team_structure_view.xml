@@ -61,16 +61,17 @@
         <field name = "res_model">academic.team.structure</field>
         <field name = "view_mode">list,form,kanban</field>
     </record>      
-        <!-- Academic Menu under the Configuration Menu -->
+
+        <!-- Academic Team Structure Menu under the Academic Menu -->
+    <menuitem id = "academic_team_structure_menu" 
+                name ="Academic Team Structure"
+                
+                parent ="academic_menu"
+                action = "academic_team_structure_menu_action"
+                sequence = "1"/>
+    <!-- Academic Menu under the Configuration Menu -->
     <menuitem id = "academic_menu" 
                 name ="Academic" 
                 parent ="student_management_config_menu"
                 sequence = "1"/>
-
-        <!-- Academic Team Structure Menu under the Academic Menu -->
-    <menuitem id = "academic_team_structure_menu" 
-              name ="Academic Team Structure" 
-              parent ="academic_menu"
-              action = "academic_team_structure_menu_action"
-              sequence = "1"/>
 </odoo>

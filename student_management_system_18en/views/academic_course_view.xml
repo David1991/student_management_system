@@ -92,6 +92,7 @@
     <!-- Academic Course Menu under the Academic Course Management Menu -->
     <menuitem id = "academic_course"
                 name = "Academic Course"
+                
                 parent = "academic_course_management"
                 action = "academic_course_action"
                 sequence = "1"/>

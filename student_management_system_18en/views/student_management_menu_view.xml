@@ -7,7 +7,8 @@
 
                 <!-- Configuration Menu  -->
         <menuitem id = "student_management_config_menu" 
-              name ="Configuration" 
+              name ="Configuration"
+              groups = "student_management_system_18en.group_configuration_menu" 
               parent ="student_management_main_menu_root"
               />
 </odoo>

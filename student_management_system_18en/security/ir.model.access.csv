@@ -1,6 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 
-access_academic_team_structure,access.academic.team.structure,model_academic_team_structure,base.group_user,1,1,1,1
+access_academic_team_structure_admin,access.academic.team.structure.admin,model_academic_team_structure,group_student_management_admin,1,1,1,1
+access_academic_team_structure_reception,access.academic.team.structure.reception,model_academic_team_structure,group_student_management_reception,1,1,1,0
 
 access_academic_year,access.academic.year,model_academic_year,base.group_user,1,1,1,1
 
@@ -18,4 +19,6 @@ access_academic_branch,access.academic.branch,model_academic_branch,base.group_u
 
 access_admission_register,access.admission.register,model_admission_register,base.group_user,1,1,1,1
 
-access_admission,access.admission,model_admission,base.group_user,1,1,1,1
+access_admission,access.admission,model_admission,group_student_management_admin,1,1,1,1
+
+access_group_student_management_reception,access.group.student.management.reception,model_admission,group_student_management_reception,1,1,1,0

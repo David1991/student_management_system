@@ -163,6 +163,7 @@
         <!-- Admission under the Admission Menu -->
         <menuitem id = "admission"
                     name = "Admission"
+                    groups = "student_management_system_18en.group_admission_menu"
                     parent = "admission_menu"
                     action = "admission_action"
                     sequence = "1"/>

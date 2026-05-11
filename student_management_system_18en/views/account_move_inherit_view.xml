@@ -7,7 +7,7 @@
             <field name = "inherit_id" ref = "account.view_move_form"/>
             <field name = "arch" type = "xml">
                 <xpath expr = "//field[@name='invoice_date']" position = "after">
-                    <field name = "student_id" string = "Student ID"/>
+                    <field name = "student_id" string = "Student ID" invisible="move_type not in ('out_invoice')"/>
                 </xpath>
             </field>
         </record>

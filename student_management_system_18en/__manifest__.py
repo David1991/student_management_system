@@ -22,8 +22,11 @@ Long description of module's purpose
 
     # always loaded
     'data': [
+        'security/group.xml',
         'security/ir.model.access.csv',
+        'security/security.xml',
         'data/ir_sequence_view.xml',
+        'data/auto_convert_cron.xml',
         
         'views/academic_team_structure_view.xml',
         'views/academic_year_view.xml',

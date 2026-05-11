@@ -12,6 +12,7 @@
         <!-- Students Profile Menu under the Student Management System -->
         <menuitem id = "student_profile_menu"
                     name = "Students"
+                    groups = "student_management_system_18en.group_student_profile_menu"
                     parent = "student_management_main_menu_root"
                     action = "student_profile_menu_action"
                     sequence = "2"/>
